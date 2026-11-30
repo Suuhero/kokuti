@@ -58,7 +58,7 @@ body.site--pattern3 #app header.fixed .header_btn_box a,body.site--pattern3 #app
 body.site--pattern2 #app #mainvisual .kokuchi_note { border:0; padding:20px 40px; background:#ffffffb8; border-radius:24px; }
 body.site--pattern3 #app #mainvisual .kokuchi_title,body.site--pattern3 #app #mainvisual .kokuchi_open { font-weight:500; }
 body.site--pattern3 #app #mainvisual .kokuchi_note { border:0; }
-body.site--pattern3 #app #mainvisual .kokuchi_note::before { content:""; display:block; width:56px; height:1px; background:var(--main); margin:0 auto 20px; }
+body.site--pattern3 #app #mainvisual .kokuchi_note::before { content:""; display:block; width:56px; height:0; border:0; border-top:1px solid var(--main); background:none; margin:0 auto 20px; }
 #app .visually-hidden { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip-path:inset(50%)!important; white-space:nowrap!important; }
 #app main.front { margin:0; padding:0; }
 #app main > section { padding:80px 0; margin:0; background:#fff; }
@@ -78,7 +78,8 @@ body.site--pattern3[data-background="3"] #app main > :is(#clinicinfo,#medical) {
 #app .top_title { display:block; width:100%; margin:0 0 36px!important; text-align:left; padding:0!important; }
 #app .top_title::after { display:none; }
 #app .top_title p { display:flex; align-items:center; gap:16px; margin:0 0 10px; color:var(--accent-text); font-size:calc(13px * var(--site-font-scale,1)); font-weight:600; letter-spacing:.18em; line-height:1.5; }
-#app .top_title p::after { content:""; display:block; height:1px; width:70px; background:var(--main); }
+/* Native borders keep hairlines consistent at fractional display scales. */
+#app .top_title p::after { content:""; display:block; flex:none; height:0; width:70px; border:0; border-top:1px solid var(--main); background:none; }
 #app .top_title h2 { color:var(--ink); font-size:calc(32px * var(--site-font-scale,1)); font-weight:700; letter-spacing:.05em; line-height:1.5; margin:0; }
 #app .text { font-size:calc(16px * var(--site-font-scale,1)); line-height:1.95; letter-spacing:.025em; }
 #app .text p { margin:0 0 14px; }
@@ -184,7 +185,7 @@ body.site--pattern3 #app .tb02 th,body.site--pattern3 #app .tb02 td { font-weigh
 body.site--pattern3 #app .clinic-facts dt { background:none; }
 body.site--pattern3 #app .top_medical_item { position:relative; border:0; border-right:1px solid transparent; border-radius:0; background:none; }
 body.site--pattern3 #app .top_medical_item:last-child { border-right:0; }
-body.site--pattern3 #app .top_medical_item:not(:last-child)::after { content:""; position:absolute; right:-1px; top:30px; bottom:30px; width:1px; background:var(--line); pointer-events:none; }
+body.site--pattern3 #app .top_medical_item:not(:last-child)::after { content:""; position:absolute; right:-1px; top:30px; bottom:30px; width:0; border:0; border-left:1px solid var(--line); background:none; pointer-events:none; }
 body.site--pattern3 #app .medical_item_title { color:var(--ink); font-weight:500; }
 body.site--pattern3 #app .top_feature_list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px; }
 body.site--pattern3 #app .top_feature_item { border:0; }
@@ -274,7 +275,7 @@ body.site--pattern1:not(.site--pattern2):not(.site--pattern3) #app header nav {f
 body.site--pattern1:not(.site--pattern2):not(.site--pattern3) #app header nav .navi a {border-left:3px solid transparent;padding-left:12px;font-weight:600;}
 body.site--pattern1:not(.site--pattern2):not(.site--pattern3) #app header nav .navi a:hover {border-left-color:var(--main);background:var(--sub);}
 body.site--pattern1:not(.site--pattern2):not(.site--pattern3) #app header nav a.sns {border-radius:4px;}
-body.site--pattern2 #app header nav {background:color-mix(in srgb,var(--sub) 55%,white);border:0;border-top-left-radius:28px;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;}
+body.site--pattern2 #app header nav {top:calc(var(--header-height) + 16px);height:calc(100dvh - var(--header-height) - 16px);background:color-mix(in srgb,var(--sub) 55%,white);border:0;border-top-left-radius:28px;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;}
 body.site--pattern2 #app header nav .navi {display:grid;gap:8px;}
 body.site--pattern2 #app header nav .navi li {border:0;}
 body.site--pattern2 #app header nav .navi a {background:white;border-radius:16px;padding:12px 16px;font-weight:500;}
