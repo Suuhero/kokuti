@@ -142,7 +142,8 @@ async function run() {
         u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
         urls.push(u);
       }
-      return `<li class="splide__slide mv-fade-item${n === 0 ? " is-active" : ""}" data-mv-fade-item><img src="${e(u)}" width="1920" height="600" alt="メインビジュアル${n + 1}"></li>`;
+      const fitArtwork = !m.upload && d.design === "pattern3" && ["preset-mv-1.svg", "preset-mv-2.svg"].includes(m.preset);
+      return `<li class="splide__slide mv-fade-item${fitArtwork ? " art-slide" : ""}${n === 0 ? " is-active" : ""}" data-mv-fade-item><img src="${e(u)}${fitArtwork ? "#motif" : ""}" width="1920" height="600" alt="メインビジュアル${n + 1}"></li>`;
     }),
   );
   const days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];

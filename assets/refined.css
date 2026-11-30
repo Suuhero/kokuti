@@ -60,6 +60,11 @@ body.site--pattern3 #app header.fixed .header_btn_box a,body.site--pattern3 #app
 #app #mv_slider,#app #mv_slider .splide__track,#app #mv_slider .splide__list { position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; z-index:0; }
 #app #mv_slider .splide__slide { position:absolute; inset:0; width:100%; height:100%; }
 #app #mv_slider img { width:100%; height:100%; object-fit:cover; object-position:center; }
+#app #mv_slider .art-slide { background:radial-gradient(ellipse at 48% 33%,white,var(--sub) 90%); }
+#app #mv_slider .art-slide img { position:absolute; inset:auto 0 0; height:245px; object-fit:fill; }
+@media(max-width:640px) {
+  #app #mv_slider .art-slide img { height:96px; }
+}
 #app #mainvisual.has-upload .kokuchi_box { padding:32px; background:#fffffff0; border-radius:4px; }
 body.site--pattern2 #app #mainvisual .kokuchi_note { border:0; padding:20px 40px; background:#ffffffb8; border-radius:24px; }
 body.site--pattern3 #app #mainvisual .kokuchi_title,body.site--pattern3 #app #mainvisual .kokuchi_open { font-weight:500; }
@@ -78,9 +83,10 @@ body[data-background="3"] #app main > :is(#clinicinfo,#medical) {background-imag
 body.site--pattern2[data-background="1"] #app main > :is(#clinicinfo,#medical) {background-image:linear-gradient(var(--section-angle),transparent 0 65%,var(--section-tint) 65% 77%,transparent 77%),linear-gradient(var(--section-angle),#ffffffb3,var(--sub));}
 body.site--pattern2[data-background="2"] #app main > :is(#clinicinfo,#medical) {background-image:radial-gradient(ellipse 620px 460px at var(--edge-x) 100%,var(--section-tint) 0 70%,transparent 70.3%),radial-gradient(ellipse 280px 240px at var(--opposite-x) var(--circle-top,0%),#ffffffb3 0 70%,transparent 70.3%);}
 body.site--pattern2[data-background="3"] #app main > :is(#clinicinfo,#medical) {background-image:radial-gradient(ellipse 130% 110% at var(--edge-x) 180%,var(--section-tint) 0 90%,transparent 90.3%),radial-gradient(ellipse 120% 100% at var(--opposite-x) 165%,color-mix(in srgb,var(--main) 5%,var(--sub)) 0 90%,transparent 90.3%),linear-gradient(180deg,#ffffffb3,var(--sub));}
-body.site--pattern3[data-background="1"] #app main > :is(#clinicinfo,#medical) {background-image:linear-gradient(to bottom var(--wedge-side,left),transparent 65%,var(--section-tint) 65.2%),linear-gradient(var(--section-angle),#ffffffb3,var(--sub));}
-body.site--pattern3[data-background="1"] #app main > #clinicinfo { --wedge-side:right; }
-body.site--pattern3[data-background="2"] #app main > :is(#clinicinfo,#medical) {position:relative;background-image:linear-gradient(var(--section-angle),#ffffffb3,var(--sub));}
+body.site--pattern3:is([data-background="1"],[data-background="2"]) #app main > :is(#clinicinfo,#medical) {
+  position:relative;
+  background-image:radial-gradient(ellipse at 48% 33%,white,var(--sub) 90%);
+}
 body.site--pattern3[data-background="3"] #app main > :is(#clinicinfo,#medical) {background-image:radial-gradient(ellipse at var(--opposite-x) 0%,var(--section-tint),transparent 55%),linear-gradient(var(--section-angle),#fff,var(--sub));}
 
 /* Keep the visible arcs in the padding; the opposite corner retains its original circle. */
@@ -94,20 +100,25 @@ body.site--pattern2[data-background="2"] #medical { --circle-top:calc(var(--art-
 
 /* The decorated layer fits inside the bottom padding. The base wash still fills the section. */
 body.site--pattern1:not(.site--pattern2,.site--pattern3)[data-background="3"] #app main > #clinicinfo,
-body.site--pattern2[data-background="1"] #app main > #medical,
-body.site--pattern3[data-background="1"] #app main > :is(#clinicinfo,#medical) {
+body.site--pattern2[data-background="1"] #app main > #medical {
   background-size:100% var(--art-height),100% 100%;
   background-position:center bottom,center;
 }
 body.site--pattern2[data-background="1"] #app main > #medical {
   background-image:linear-gradient(to bottom left,transparent 49.8%,var(--section-tint) 50% 72%,transparent 72.2%),linear-gradient(var(--section-angle),#ffffffb3,var(--sub));
 }
-body.site--pattern3[data-background="2"] #app main > :is(#clinicinfo,#medical)::after {
-  content:"";position:absolute;inset:auto 0 0;height:var(--art-height);pointer-events:none;
-  background:color-mix(in srgb,var(--main) 19%,var(--sub));
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 72' preserveAspectRatio='none'%3E%3Cpath d='M-10 2 C350 52 930 60 1450 61' fill='none' stroke='black' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+body.site--pattern3[data-background="1"] #clinicinfo { --section-art:url("pattern3-section-art.svg#layers-clinic"); }
+body.site--pattern3[data-background="1"] #medical { --section-art:url("pattern3-section-art.svg#layers-medical"); }
+body.site--pattern3[data-background="2"] #clinicinfo { --section-art:url("pattern3-section-art.svg#arcs-clinic"); }
+body.site--pattern3[data-background="2"] #medical { --section-art:url("pattern3-section-art.svg#arcs-medical"); }
+body.site--pattern3:is([data-background="1"],[data-background="2"]) #app main > :is(#clinicinfo,#medical)::after {
+  content:""; position:absolute; inset:auto 0 0; height:72px; pointer-events:none;
+  background:var(--main);
+  mask:var(--section-art) center / 100% 100% no-repeat;
 }
-body.site--pattern3[data-background="2"] #app main > #clinicinfo::after { transform:scaleX(-1); }
+@media(max-width:640px) {
+  body.site--pattern3:is([data-background="1"],[data-background="2"]) #app main > :is(#clinicinfo,#medical)::after { height:42px; }
+}
 #app .top_title { display:block; width:100%; margin:0 0 36px!important; text-align:left; padding:0!important; }
 #app .top_title::after { display:none; }
 #app .top_title p { display:flex; align-items:center; gap:16px; margin:0 0 10px; color:var(--accent-text); font-size:calc(13px * var(--site-font-scale,1)); font-weight:600; letter-spacing:.18em; line-height:1.5; }
