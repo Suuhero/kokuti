@@ -89,6 +89,9 @@
 .sample-card-title { display:block; color:var(--sample-main); font-size:19px; font-weight:700; margin-bottom:12px; }
 .sample-copy { display:block; font-size:16px; line-height:1.9; }
 .sample-pattern2 { font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif; }
+.sample-pattern2 :is(.sample-en,.sample-title,.sample-card-title) {
+  font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;
+}
 .sample-pattern2 .sample-card { border-radius:24px; }
 .sample-pattern3 { font-family:"Noto Serif JP","Yu Mincho",serif; }
 .sample-pattern3 .sample-title { font-weight:500; letter-spacing:.08em; }

@@ -4,7 +4,13 @@ body.site[data-font-size="large"] { --site-font-scale:1.06; }
 /* Approved 2026-10-20 design. Original stylesheet retained as compatibility base. */
 body.site { --header-height:80px; --line:color-mix(in srgb,var(--main) 25%,#fff); color:var(--text); background:#fff; letter-spacing:.035em; font-size:calc(16px * var(--site-font-scale,1)); line-height:1.85; }
 body.site--pattern2 { --header-height:88px; background:#fff; }
-body.site--pattern2 #app .head_logo,body.site--pattern2 #app .footer_logo { font-family:inherit; }
+body.site--pattern2 #app :is(
+  .head_logo a, .footer_logo a, .kokuchi_title, .kokuchi_open,
+  .kokuchi_note > p:not(.opening-details), .top_title p, h2, h3,
+  .schedule_title, .top_greeting_catch
+) {
+  font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;
+}
 body.site--pattern3 { letter-spacing:.055em; background:#fff; }
 #app *,#app *::before,#app *::after { box-sizing:border-box; }
 #app .contents { width:calc(100% - 80px); max-width:1200px; margin-inline:auto; padding:0; }
