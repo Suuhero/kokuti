@@ -4,12 +4,17 @@
       <stop stop-color="#fff"/>
       <stop offset="1" stop-color="{{SUB}}"/>
     </radialGradient>
+    <linearGradient id="companion" x1="0%" x2="100%" y1="0%" y2="0%">
+      <stop stop-color="{{MAIN}}" stop-opacity="0"/>
+      <stop offset=".55" stop-color="{{MAIN}}" stop-opacity=".28"/>
+      <stop offset="1" stop-color="{{MAIN}}" stop-opacity=".32"/>
+    </linearGradient>
   </defs>
   <view id="motif" viewBox="0 558 1600 342" preserveAspectRatio="none"/>
   <style>#motif:target ~ rect { display:none; }</style>
   <rect width="1600" height="900" fill="url(#base)"/>
   <svg y="558" width="1600" height="342" viewBox="0 0 1200 200" preserveAspectRatio="none" fill="none" stroke="{{MAIN}}" stroke-width="1.2">
-    <path stroke-opacity="0.42" vector-effect="non-scaling-stroke" d="M-3 38 Q600 242 1203 14"/>
-    <path stroke-opacity="0.23" vector-effect="non-scaling-stroke" d="M-3 103 Q600 272 1203 74"/>
+    <path stroke-opacity="0.42" vector-effect="non-scaling-stroke" d="M-3 36 Q600 251 1203 97"/>
+    <path stroke="url(#companion)" vector-effect="non-scaling-stroke" d="M375 186 Q789 213 1203 15"/>
   </svg>
 </svg>
