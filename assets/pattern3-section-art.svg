@@ -26,13 +26,9 @@
     <path fill="url(#layer3)" d="M0 165 C510 225 889 190 1200 149 V201 H0 Z"/>
   </g>
   <g id="arcs-clinic" fill="none" stroke="white" stroke-width="1.05">
-    <path stroke-opacity="0.41" vector-effect="non-scaling-stroke" d="M-3 22 Q593 323 1203 15"/>
-    <path stroke-opacity="0.31" vector-effect="non-scaling-stroke" d="M-3 91 Q607 242 1203 92"/>
-    <path stroke-opacity="0.23" vector-effect="non-scaling-stroke" d="M-3 162 Q572 122 1203 159"/>
+    <path stroke-opacity="0.31" vector-effect="non-scaling-stroke" d="M-3 30 Q600 218 1203 83"/>
   </g>
   <g id="arcs-medical" fill="none" stroke="white" stroke-width="1.05">
-    <path stroke-opacity="0.41" vector-effect="non-scaling-stroke" d="M-3 50 Q582 303 1203 16"/>
-    <path stroke-opacity="0.31" vector-effect="non-scaling-stroke" d="M-3 102 Q608 244 1203 85"/>
-    <path stroke-opacity="0.23" vector-effect="non-scaling-stroke" d="M-3 153 Q582 121 1203 163"/>
+    <path stroke-opacity="0.31" vector-effect="non-scaling-stroke" d="M-3 83 Q600 218 1203 30"/>
   </g>
 </svg>

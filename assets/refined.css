@@ -109,8 +109,8 @@ body.site--pattern2[data-background="1"] #app main > #medical {
 }
 body.site--pattern3[data-background="1"] #clinicinfo { --section-art:url("pattern3-section-art.svg#layers-clinic"); }
 body.site--pattern3[data-background="1"] #medical { --section-art:url("pattern3-section-art.svg#layers-medical"); }
-body.site--pattern3[data-background="2"] #clinicinfo { --section-art:url("pattern3-section-art.svg#arcs-clinic"); }
-body.site--pattern3[data-background="2"] #medical { --section-art:url("pattern3-section-art.svg#arcs-medical"); }
+body.site--pattern3[data-background="2"] #clinicinfo { --section-art:url("pattern3-section-art.svg?v=single-arc#arcs-clinic"); }
+body.site--pattern3[data-background="2"] #medical { --section-art:url("pattern3-section-art.svg?v=single-arc#arcs-medical"); }
 body.site--pattern3:is([data-background="1"],[data-background="2"]) #app main > :is(#clinicinfo,#medical)::after {
   content:""; position:absolute; inset:auto 0 0; height:72px; pointer-events:none;
   background:var(--main);
